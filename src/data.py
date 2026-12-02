@@ -36,7 +36,7 @@ def load_sst2(cache=True):
     return out[0], out[1]
 
 
-def sample_sst2(n=150, seed=SEED):
+def sample_sst2(n=400, seed=SEED):
     _, val = load_sst2()
     n = min(n, len(val))
     return val.shuffle(seed=seed).select(range(n))

@@ -23,9 +23,15 @@ def run_poc(sentences, labels, predict_fn, ig_fn, shap_fn, ks=KS, seed=42,
     if checkpoint is not None and Path(checkpoint).exists():
         for line in Path(checkpoint).read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
+            i = rec["row"]["id"]
+            if i >= len(sentences):
+                continue
+            if rec["row"]["text"] != sentences[i]:
+                raise ValueError(f"{checkpoint} belongs to a different run (sentence {i} differs). "
+                                 "Use another --out folder or delete the old one.")
             rows.append(rec["row"])
             attributions.append(rec["attr"])
-            done.add(rec["row"]["id"])
+            done.add(i)
         print(f"  resuming: {len(done)} sentences already done")
 
     for i, (text, label) in enumerate(zip(sentences, labels)):
@@ -272,10 +278,9 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    if args.n and args.n > 0:
-        sample = sample_sst2(n=args.n, seed=args.seed).to_pandas()
-    else:
-        sample = load_sst2()[1].to_pandas()
+    n_total = len(load_sst2()[1])
+    n = args.n if args.n and args.n > 0 else n_total
+    sample = sample_sst2(n=n, seed=args.seed).to_pandas()
     sentences = sample["sentence"].str.strip().tolist()
     labels = sample["label"].tolist()
 

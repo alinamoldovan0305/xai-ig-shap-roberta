@@ -1,12 +1,14 @@
 import argparse
 import json
 import math
+import os
 from datetime import datetime
 
 import numpy as np
 import torch
 from datasets import Dataset, Value
 from scipy.stats import pearsonr
+from transformers.trainer_utils import get_last_checkpoint
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
@@ -31,6 +33,8 @@ def parse_args():
     p.add_argument("--max_length", type=int, default=128)
     p.add_argument("--max_train_samples", type=int, default=None, help="for test runs only")
     p.add_argument("--seed", type=int, default=SEED)
+    p.add_argument("--save_steps", type=int, default=0,
+                   help="save a checkpoint every N steps and resume from it after a stop (for long CPU runs)")
     return p.parse_args()
 
 
@@ -102,7 +106,9 @@ def main():
         weight_decay=0.01,
         warmup_steps=warmup_steps,
         eval_strategy="epoch",
-        save_strategy="no",
+        save_strategy="steps" if args.save_steps else "no",
+        save_steps=args.save_steps or 500,
+        save_total_limit=1,
         logging_steps=50,
         fp16=torch.cuda.is_available(),
         seed=args.seed,
@@ -117,7 +123,13 @@ def main():
         data_collator=DataCollatorWithPadding(tokenizer),
         compute_metrics=compute_metrics,
     )
-    trainer.train()
+    # continue from the last checkpoint if a previous run was interrupted
+    last_ckpt = None
+    if args.save_steps and os.path.isdir("checkpoints/emobank"):
+        last_ckpt = get_last_checkpoint("checkpoints/emobank")
+        if last_ckpt:
+            print(f"Resuming from {last_ckpt}")
+    trainer.train(resume_from_checkpoint=last_ckpt)
 
     dev_metrics = trainer.evaluate()
     test_out = trainer.predict(splits["test"])

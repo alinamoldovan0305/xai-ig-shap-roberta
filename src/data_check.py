@@ -1,4 +1,4 @@
-"""Data preparation checks for SST-2 and EmoBank.
+"""Data preparation checks for SST-2 (column A) and EmoBank (column B).
 
 Run: python -m src.data_check
 Output: results/data_summary.json and results/figures/*.png
@@ -46,6 +46,7 @@ def token_stats(texts, tokenizer):
     }
 
 
+# column A
 
 def check_sst2(train, val, sample):
     """train, val, sample: DataFrames with 'sentence' and 'label'."""
@@ -75,6 +76,8 @@ def check_sst2(train, val, sample):
     }
     return s
 
+
+# column B
 
 def check_emobank(df, sample):
     s = {"n": len(df), "splits": df["split"].value_counts().to_dict()}
@@ -111,7 +114,7 @@ def check_emobank(df, sample):
     }
     return s
 
-
+# figures
 
 def _style(ax):
     for side in ("top", "right"):
@@ -188,6 +191,7 @@ def plot_emobank(df, path):
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
 
 
 def main():

@@ -29,9 +29,15 @@ def run_emobank(texts, gold, predict_fn, ig_fn, shap_fn, std, ks=KS, seed=42,
     if checkpoint is not None and Path(checkpoint).exists():
         for line in Path(checkpoint).read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
+            i = rec["attr"]["id"]
+            if i >= len(texts):
+                continue
+            if rec["attr"]["text"] != texts[i]:
+                raise ValueError(f"{checkpoint} belongs to a different run (sentence {i} differs). "
+                                 "Use another --out folder or delete the old one.")
             rows.extend(rec["rows"])
             attributions.append(rec["attr"])
-            done.add(rec["attr"]["id"])
+            done.add(i)
         print(f"  resuming: {len(done)} sentences already done")
 
     for i, text in enumerate(texts):
@@ -105,7 +111,6 @@ def run_emobank(texts, gold, predict_fn, ig_fn, shap_fn, std, ks=KS, seed=42,
 
     df = pd.DataFrame(rows).sort_values(["id", "dim"]).reset_index(drop=True)
     return df, sorted(attributions, key=lambda a: a["id"])
-
 
 METRICS_H3 = ["spearman_ig_shap", "overlap@3", "comp_ig@3", "comp_shap@3",
               "rob_spearman_ig", "rob_spearman_shap"]
@@ -246,7 +251,9 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    test = sample_emobank(n=args.n, seed=args.seed) if args.n and args.n > 0 else emobank_splits()[2]
+    n_total = len(emobank_splits()[2])
+    n = args.n if args.n and args.n > 0 else n_total
+    test = sample_emobank(n=n, seed=args.seed)
     texts = test["text"].str.strip().tolist()
     gold = test[list(DIMS)].to_numpy(float)
 

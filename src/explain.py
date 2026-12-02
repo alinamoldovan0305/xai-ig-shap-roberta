@@ -12,7 +12,12 @@ MAX_LENGTH = 128
 def load_model(model_dir, device=None):
     """Load a fine-tuned model and its tokenizer (e.g. from Google Drive)."""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    tokenizer = AutoTokenizer.from_pretrained(model_dir)
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(model_dir)
+    except (ValueError, OSError):
+        # the tokenizer is never changed by fine-tuning, so the original one is identical
+        print("Tokenizer not found in model_dir, using the original roberta-base tokenizer.")
+        tokenizer = AutoTokenizer.from_pretrained("roberta-base")
     model = AutoModelForSequenceClassification.from_pretrained(model_dir)
     model.to(device).eval()
     return model, tokenizer, device
@@ -78,7 +83,6 @@ def ig_explain(text, model, tokenizer, device, target, task="classification",
     }
 
 
-
 def make_shap_explainer(model, tokenizer, device, task="classification"):
     """SHAP Partition explainer; masked tokens are replaced by <mask>."""
     import shap
@@ -134,7 +138,6 @@ def target_scale(model):
     if mean is None or std is None:
         raise ValueError("model config has no target_mean/target_std (train with src.train_emobank)")
     return np.asarray(mean, float), np.asarray(std, float)
-
 
 
 if __name__ == "__main__":
