@@ -1,0 +1,616 @@
+{
+  "n_sentences": 1000,
+  "runtime_seconds_per_sentence": {
+    "ig_per_dimension": {
+      "n": 2000,
+      "mean": 0.1827,
+      "sd": 0.0882,
+      "median": 0.157,
+      "min": 0.081,
+      "max": 0.775
+    },
+    "shap_both_dimensions": {
+      "n": 1000,
+      "mean": 0.7106,
+      "sd": 0.5782,
+      "median": 0.7025,
+      "min": 0.052,
+      "max": 3.618
+    }
+  },
+  "ig_convergence_delta": {
+    "n": 2000,
+    "mean": 0.0596,
+    "sd": 0.2623,
+    "median": 0.0171,
+    "min": 0.0,
+    "max": 6.139
+  },
+  "shap_unmatched_pieces_total": 1040,
+  "valence": {
+    "agreement": {
+      "spearman_ig_shap": {
+        "n": 931,
+        "mean": 0.2998,
+        "sd": 0.3424,
+        "median": 0.3196,
+        "min": -1.0,
+        "max": 1.0
+      },
+      "overlap@1": {
+        "n": 1000,
+        "mean": 0.359,
+        "sd": 0.4799,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "overlap@1_vs_chance": {
+        "n": 1000,
+        "median_x": 0.0,
+        "median_y": 0.0769,
+        "median_diff": -0.04,
+        "statistic": 205936.0,
+        "p": 0.000229
+      },
+      "overlap@3": {
+        "n": 1000,
+        "mean": 0.4837,
+        "sd": 0.3114,
+        "median": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "overlap@3_vs_chance": {
+        "n": 1000,
+        "median_x": 0.3333,
+        "median_y": 0.2308,
+        "median_diff": 0.1458,
+        "statistic": 73113.0,
+        "p": 1.6e-58
+      },
+      "overlap@5": {
+        "n": 1000,
+        "mean": 0.5894,
+        "sd": 0.2879,
+        "median": 0.6,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "overlap@5_vs_chance": {
+        "n": 1000,
+        "median_x": 0.6,
+        "median_y": 0.3846,
+        "median_diff": 0.055,
+        "statistic": 55385.5,
+        "p": 9.36e-57
+      }
+    },
+    "faithfulness": {
+      "k=1": {
+        "ig": {
+          "n": 1000,
+          "mean": 0.3635,
+          "sd": 0.5493,
+          "median": 0.1493,
+          "min": 0.0002,
+          "max": 4.3683
+        },
+        "shap": {
+          "n": 1000,
+          "mean": 0.4347,
+          "sd": 0.5716,
+          "median": 0.2128,
+          "min": 0.0,
+          "max": 4.3683
+        },
+        "random": {
+          "n": 1000,
+          "mean": 0.1794,
+          "sd": 0.2872,
+          "median": 0.0841,
+          "min": 0.003,
+          "max": 3.0254
+        },
+        "ig_vs_random": {
+          "n": 1000,
+          "median_x": 0.1493,
+          "median_y": 0.0841,
+          "median_diff": 0.0476,
+          "statistic": 98254.0,
+          "p": 9.09e-57
+        },
+        "shap_vs_random": {
+          "n": 1000,
+          "median_x": 0.2128,
+          "median_y": 0.0841,
+          "median_diff": 0.0929,
+          "statistic": 47654.0,
+          "p": 9.29e-104
+        },
+        "ig_vs_shap": {
+          "n": 1000,
+          "median_x": 0.1493,
+          "median_y": 0.2128,
+          "median_diff": 0.0,
+          "statistic": 62914.0,
+          "p": 1.58e-17
+        }
+      },
+      "k=3": {
+        "ig": {
+          "n": 1000,
+          "mean": 0.5235,
+          "sd": 0.6216,
+          "median": 0.2908,
+          "min": 0.0007,
+          "max": 4.3282
+        },
+        "shap": {
+          "n": 1000,
+          "mean": 0.5749,
+          "sd": 0.6082,
+          "median": 0.3727,
+          "min": 0.0002,
+          "max": 3.3625
+        },
+        "random": {
+          "n": 1000,
+          "mean": 0.3526,
+          "sd": 0.4509,
+          "median": 0.1933,
+          "min": 0.0034,
+          "max": 3.3625
+        },
+        "ig_vs_random": {
+          "n": 1000,
+          "median_x": 0.2908,
+          "median_y": 0.1933,
+          "median_diff": 0.0384,
+          "statistic": 98053.0,
+          "p": 4.73e-41
+        },
+        "shap_vs_random": {
+          "n": 1000,
+          "median_x": 0.3727,
+          "median_y": 0.1933,
+          "median_diff": 0.092,
+          "statistic": 69099.0,
+          "p": 8.87e-66
+        },
+        "ig_vs_shap": {
+          "n": 1000,
+          "median_x": 0.2908,
+          "median_y": 0.3727,
+          "median_diff": 0.0,
+          "statistic": 140256.0,
+          "p": 4.52e-08
+        }
+      },
+      "k=5": {
+        "ig": {
+          "n": 1000,
+          "mean": 0.6116,
+          "sd": 0.66,
+          "median": 0.3871,
+          "min": 0.0006,
+          "max": 3.9719
+        },
+        "shap": {
+          "n": 1000,
+          "mean": 0.6392,
+          "sd": 0.6483,
+          "median": 0.4249,
+          "min": 0.001,
+          "max": 3.5505
+        },
+        "random": {
+          "n": 1000,
+          "mean": 0.4616,
+          "sd": 0.5481,
+          "median": 0.2847,
+          "min": 0.0088,
+          "max": 3.5505
+        },
+        "ig_vs_random": {
+          "n": 1000,
+          "median_x": 0.3871,
+          "median_y": 0.2847,
+          "median_diff": 0.0234,
+          "statistic": 76910.0,
+          "p": 8.5e-38
+        },
+        "shap_vs_random": {
+          "n": 1000,
+          "median_x": 0.4249,
+          "median_y": 0.2847,
+          "median_diff": 0.043,
+          "statistic": 60153.0,
+          "p": 1.65e-53
+        },
+        "ig_vs_shap": {
+          "n": 1000,
+          "median_x": 0.3871,
+          "median_y": 0.4249,
+          "median_diff": 0.0,
+          "statistic": 131250.0,
+          "p": 0.000295
+        }
+      }
+    },
+    "robustness": {
+      "n_perturbed": 935,
+      "n_same_prediction": 767,
+      "spearman_orig_vs_typo": {
+        "ig": {
+          "n": 755,
+          "mean": 0.721,
+          "sd": 0.2688,
+          "median": 0.812,
+          "min": -1.0,
+          "max": 1.0
+        },
+        "shap": {
+          "n": 755,
+          "mean": 0.8064,
+          "sd": 0.2249,
+          "median": 0.8741,
+          "min": -1.0,
+          "max": 1.0
+        }
+      },
+      "overlap@3_orig_vs_typo": {
+        "ig": {
+          "n": 767,
+          "mean": 0.671,
+          "sd": 0.245,
+          "median": 0.6667,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "shap": {
+          "n": 767,
+          "mean": 0.7614,
+          "sd": 0.2273,
+          "median": 0.6667,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "ig_vs_shap_spearman": {
+        "n": 755,
+        "median_x": 0.812,
+        "median_y": 0.8741,
+        "median_diff": -0.0514,
+        "statistic": 83127.0,
+        "p": 3.27e-19
+      }
+    }
+  },
+  "arousal": {
+    "agreement": {
+      "spearman_ig_shap": {
+        "n": 931,
+        "mean": 0.296,
+        "sd": 0.3393,
+        "median": 0.3098,
+        "min": -1.0,
+        "max": 1.0
+      },
+      "overlap@1": {
+        "n": 1000,
+        "mean": 0.313,
+        "sd": 0.4639,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "overlap@1_vs_chance": {
+        "n": 1000,
+        "median_x": 0.0,
+        "median_y": 0.0769,
+        "median_diff": -0.0455,
+        "statistic": 236580.0,
+        "p": 0.837
+      },
+      "overlap@3": {
+        "n": 1000,
+        "mean": 0.4623,
+        "sd": 0.3073,
+        "median": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "overlap@3_vs_chance": {
+        "n": 1000,
+        "median_x": 0.3333,
+        "median_y": 0.2308,
+        "median_diff": 0.119,
+        "statistic": 83276.5,
+        "p": 2.77e-49
+      },
+      "overlap@5": {
+        "n": 1000,
+        "mean": 0.5844,
+        "sd": 0.2927,
+        "median": 0.6,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "overlap@5_vs_chance": {
+        "n": 1000,
+        "median_x": 0.6,
+        "median_y": 0.3846,
+        "median_diff": 0.0444,
+        "statistic": 62119.0,
+        "p": 3.17e-50
+      }
+    },
+    "faithfulness": {
+      "k=1": {
+        "ig": {
+          "n": 1000,
+          "mean": 0.2969,
+          "sd": 0.5291,
+          "median": 0.1217,
+          "min": 0.0,
+          "max": 4.146
+        },
+        "shap": {
+          "n": 1000,
+          "mean": 0.3407,
+          "sd": 0.5299,
+          "median": 0.1706,
+          "min": 0.0001,
+          "max": 4.146
+        },
+        "random": {
+          "n": 1000,
+          "mean": 0.1844,
+          "sd": 0.3623,
+          "median": 0.0855,
+          "min": 0.0043,
+          "max": 3.7619
+        },
+        "ig_vs_random": {
+          "n": 1000,
+          "median_x": 0.1217,
+          "median_y": 0.0855,
+          "median_diff": 0.0256,
+          "statistic": 129762.0,
+          "p": 2.38e-34
+        },
+        "shap_vs_random": {
+          "n": 1000,
+          "median_x": 0.1706,
+          "median_y": 0.0855,
+          "median_diff": 0.0761,
+          "statistic": 68225.0,
+          "p": 1.04e-82
+        },
+        "ig_vs_shap": {
+          "n": 1000,
+          "median_x": 0.1217,
+          "median_y": 0.1706,
+          "median_diff": 0.0,
+          "statistic": 75593.0,
+          "p": 2.82e-16
+        }
+      },
+      "k=3": {
+        "ig": {
+          "n": 1000,
+          "mean": 0.451,
+          "sd": 0.6067,
+          "median": 0.248,
+          "min": 0.0001,
+          "max": 3.8759
+        },
+        "shap": {
+          "n": 1000,
+          "mean": 0.5343,
+          "sd": 0.6312,
+          "median": 0.3137,
+          "min": 0.0015,
+          "max": 3.8759
+        },
+        "random": {
+          "n": 1000,
+          "mean": 0.3387,
+          "sd": 0.5069,
+          "median": 0.1714,
+          "min": 0.0107,
+          "max": 3.8759
+        },
+        "ig_vs_random": {
+          "n": 1000,
+          "median_x": 0.248,
+          "median_y": 0.1714,
+          "median_diff": 0.0336,
+          "statistic": 129664.0,
+          "p": 6.41e-31
+        },
+        "shap_vs_random": {
+          "n": 1000,
+          "median_x": 0.3137,
+          "median_y": 0.1714,
+          "median_diff": 0.0928,
+          "statistic": 69413.0,
+          "p": 1.88e-77
+        },
+        "ig_vs_shap": {
+          "n": 1000,
+          "median_x": 0.248,
+          "median_y": 0.3137,
+          "median_diff": -0.0188,
+          "statistic": 120475.0,
+          "p": 6.81e-20
+        }
+      },
+      "k=5": {
+        "ig": {
+          "n": 1000,
+          "mean": 0.5349,
+          "sd": 0.6398,
+          "median": 0.3203,
+          "min": 0.0005,
+          "max": 3.8759
+        },
+        "shap": {
+          "n": 1000,
+          "mean": 0.595,
+          "sd": 0.6531,
+          "median": 0.3618,
+          "min": 0.0003,
+          "max": 3.8759
+        },
+        "random": {
+          "n": 1000,
+          "mean": 0.4353,
+          "sd": 0.5532,
+          "median": 0.2435,
+          "min": 0.0107,
+          "max": 3.8759
+        },
+        "ig_vs_random": {
+          "n": 1000,
+          "median_x": 0.3203,
+          "median_y": 0.2435,
+          "median_diff": 0.0,
+          "statistic": 97690.0,
+          "p": 3.31e-22
+        },
+        "shap_vs_random": {
+          "n": 1000,
+          "median_x": 0.3618,
+          "median_y": 0.2435,
+          "median_diff": 0.0536,
+          "statistic": 54411.0,
+          "p": 1.54e-59
+        },
+        "ig_vs_shap": {
+          "n": 1000,
+          "median_x": 0.3203,
+          "median_y": 0.3618,
+          "median_diff": 0.0,
+          "statistic": 110963.0,
+          "p": 6.87e-12
+        }
+      }
+    },
+    "robustness": {
+      "n_perturbed": 935,
+      "n_same_prediction": 837,
+      "spearman_orig_vs_typo": {
+        "ig": {
+          "n": 822,
+          "mean": 0.7288,
+          "sd": 0.2513,
+          "median": 0.8,
+          "min": -1.0,
+          "max": 1.0
+        },
+        "shap": {
+          "n": 822,
+          "mean": 0.8014,
+          "sd": 0.2321,
+          "median": 0.8778,
+          "min": -1.0,
+          "max": 1.0
+        }
+      },
+      "overlap@3_orig_vs_typo": {
+        "ig": {
+          "n": 837,
+          "mean": 0.6444,
+          "sd": 0.2553,
+          "median": 0.6667,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "shap": {
+          "n": 837,
+          "mean": 0.7555,
+          "sd": 0.2252,
+          "median": 0.6667,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "ig_vs_shap_spearman": {
+        "n": 822,
+        "median_x": 0.8,
+        "median_y": 0.8778,
+        "median_diff": -0.0522,
+        "statistic": 97042.0,
+        "p": 8.3e-21
+      }
+    }
+  },
+  "H3_valence_vs_arousal": {
+    "spearman_ig_shap": {
+      "n": 931,
+      "median_x": 0.3196,
+      "median_y": 0.3098,
+      "median_diff": 0.0,
+      "statistic": 200251.0,
+      "p": 0.84
+    },
+    "overlap@3": {
+      "n": 1000,
+      "median_x": 0.3333,
+      "median_y": 0.3333,
+      "median_diff": 0.0,
+      "statistic": 53565.0,
+      "p": 0.00765
+    },
+    "comp_ig@3": {
+      "n": 1000,
+      "median_x": 0.2908,
+      "median_y": 0.248,
+      "median_diff": 0.015,
+      "statistic": 216326.0,
+      "p": 0.000204
+    },
+    "comp_shap@3": {
+      "n": 1000,
+      "median_x": 0.3727,
+      "median_y": 0.3137,
+      "median_diff": 0.0059,
+      "statistic": 231338.0,
+      "p": 0.0384
+    },
+    "rob_spearman_ig": {
+      "n": 733,
+      "median_x": 0.8142,
+      "median_y": 0.8112,
+      "median_diff": 0.0,
+      "statistic": 122911.0,
+      "p": 0.428
+    },
+    "rob_spearman_shap": {
+      "n": 733,
+      "median_x": 0.8788,
+      "median_y": 0.8858,
+      "median_diff": -0.0028,
+      "statistic": 114023.0,
+      "p": 0.172
+    }
+  },
+  "settings": {
+    "model_dir": "/content/drive/MyDrive/xai/roberta-emobank",
+    "n": 0,
+    "n_steps": 50,
+    "max_evals": 500,
+    "seed": 42,
+    "out": "/content/drive/MyDrive/xai/poc_emobank"
+  },
+  "target_mean": [
+    2.978342842967006,
+    3.0440647482014387
+  ],
+  "target_std": [
+    0.3502044098686917,
+    0.2621843624169322
+  ]
+}
