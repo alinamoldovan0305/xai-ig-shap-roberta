@@ -1,0 +1,19 @@
+{
+  "model": "roberta-base",
+  "dataset": "SST-2 (GLUE), validation",
+  "n_train": 67349,
+  "n_eval": 872,
+  "accuracy": 0.9392,
+  "f1": 0.9409,
+  "f1_macro": 0.9392,
+  "eval_loss": 0.2077,
+  "hyperparameters": {
+    "epochs": 2,
+    "lr": 2e-05,
+    "batch_size": 32,
+    "max_length": 128,
+    "seed": 42
+  },
+  "device": "Tesla T4",
+  "date": "2026-12-06 11:11"
+}
