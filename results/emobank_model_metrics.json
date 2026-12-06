@@ -1,0 +1,36 @@
+{
+  "model": "roberta-base",
+  "dataset": "EmoBank (official split)",
+  "n_train": 8062,
+  "n_dev": 999,
+  "n_test": 1000,
+  "test": {
+    "pearson_V": 0.8116,
+    "rmse_V": 0.2088,
+    "pearson_A": 0.5661,
+    "rmse_A": 0.2126
+  },
+  "dev": {
+    "pearson_V": 0.8173,
+    "rmse_V": 0.2029,
+    "pearson_A": 0.5991,
+    "rmse_A": 0.2076
+  },
+  "target_mean": [
+    2.9783,
+    3.0441
+  ],
+  "target_std": [
+    0.3502,
+    0.2622
+  ],
+  "hyperparameters": {
+    "epochs": 3,
+    "lr": 2e-05,
+    "batch_size": 16,
+    "max_length": 128,
+    "seed": 42
+  },
+  "device": "Tesla T4",
+  "date": "2026-12-06 13:25"
+}
