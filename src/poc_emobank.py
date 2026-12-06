@@ -231,6 +231,7 @@ def examples_html(attributions, path, mean, std, n=8):
 <p style="color:#52514e">Orange = word raises the predicted value, blue = word lowers it. Darker = more important (scaled per row).
 Top: highest predicted arousal. Bottom: lowest predicted valence.</p>
 {''.join(blocks)}</div></body></html>"""
+    Path(path).write_text(page, encoding="utf-8")
 
 
 def main():
