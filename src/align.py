@@ -44,16 +44,20 @@ def pieces_to_words(text, pieces, piece_scores):
     """
     spans = word_spans(text)
     out = np.zeros(len(spans))
-    cursor, unmatched = 0, 0
+    cursor, last, unmatched = 0, 0, 0
     for piece, v in zip(pieces, piece_scores):
         p = str(piece).strip()
         if not p:
             continue
         pos = text.find(p, cursor)
         if pos < 0:
+            # characters such as ’ or — are split into several byte tokens
+            # that all show the same character, so look again from the last match
+            pos = text.find(p, last)
+        if pos < 0:
             unmatched += 1
             continue
-        cursor = pos + len(p)
+        last, cursor = pos, max(cursor, pos + len(p))
         j = _word_index(spans, pos)
         if j is not None:
             out[j] += v
