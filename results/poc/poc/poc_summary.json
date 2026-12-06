@@ -1,0 +1,297 @@
+{
+  "n_sentences": 872,
+  "model_accuracy_on_sample": 0.9381,
+  "runtime_seconds_per_sentence": {
+    "ig": {
+      "n": 872,
+      "mean": 0.2201,
+      "sd": 0.0694,
+      "median": 0.21,
+      "min": 0.091,
+      "max": 0.449
+    },
+    "shap": {
+      "n": 872,
+      "mean": 0.961,
+      "sd": 0.4513,
+      "median": 1.0445,
+      "min": 0.073,
+      "max": 2.36
+    }
+  },
+  "ig_convergence_delta": {
+    "n": 872,
+    "mean": 0.0353,
+    "sd": 0.0984,
+    "median": 0.005,
+    "min": 0.0,
+    "max": 1.9332
+  },
+  "shap_unmatched_pieces_total": 0,
+  "agreement": {
+    "spearman_ig_shap": {
+      "n": 870,
+      "mean": 0.3856,
+      "sd": 0.2468,
+      "median": 0.4014,
+      "min": -0.5273,
+      "max": 1.0
+    },
+    "overlap@1": {
+      "n": 872,
+      "mean": 0.3739,
+      "sd": 0.4841,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "overlap@1_vs_chance": {
+      "n": 872,
+      "median_x": 0.0,
+      "median_y": 0.0526,
+      "median_diff": -0.0357,
+      "statistic": 149331.0,
+      "p": 3.61e-08
+    },
+    "overlap@3": {
+      "n": 872,
+      "mean": 0.4648,
+      "sd": 0.2586,
+      "median": 0.3333,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "overlap@3_vs_chance": {
+      "n": 872,
+      "median_x": 0.3333,
+      "median_y": 0.1579,
+      "median_diff": 0.2242,
+      "statistic": 22435.5,
+      "p": 3.25e-110
+    },
+    "overlap@5": {
+      "n": 872,
+      "mean": 0.5349,
+      "sd": 0.2245,
+      "median": 0.6,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "overlap@5_vs_chance": {
+      "n": 872,
+      "median_x": 0.6,
+      "median_y": 0.2632,
+      "median_diff": 0.2,
+      "statistic": 23400.0,
+      "p": 1.45e-106
+    }
+  },
+  "faithfulness": {
+    "k=1": {
+      "ig": {
+        "n": 872,
+        "mean": 0.1609,
+        "sd": 0.3201,
+        "median": 0.0019,
+        "min": -0.4619,
+        "max": 0.998
+      },
+      "shap": {
+        "n": 872,
+        "mean": 0.2074,
+        "sd": 0.3522,
+        "median": 0.0032,
+        "min": -0.2589,
+        "max": 0.998
+      },
+      "random": {
+        "n": 872,
+        "mean": 0.0299,
+        "sd": 0.0855,
+        "median": 0.0002,
+        "min": -0.2848,
+        "max": 0.7546
+      },
+      "ig_vs_random": {
+        "n": 872,
+        "median_x": 0.0019,
+        "median_y": 0.0002,
+        "median_diff": 0.001,
+        "statistic": 71861.5,
+        "p": 4.49e-57
+      },
+      "shap_vs_random": {
+        "n": 872,
+        "median_x": 0.0032,
+        "median_y": 0.0002,
+        "median_diff": 0.0017,
+        "statistic": 56735.5,
+        "p": 4.41e-72
+      },
+      "ig_vs_shap": {
+        "n": 872,
+        "median_x": 0.0019,
+        "median_y": 0.0032,
+        "median_diff": 0.0,
+        "statistic": 62980.0,
+        "p": 0.00153
+      }
+    },
+    "k=3": {
+      "ig": {
+        "n": 872,
+        "mean": 0.3133,
+        "sd": 0.4123,
+        "median": 0.0276,
+        "min": -0.4686,
+        "max": 0.998
+      },
+      "shap": {
+        "n": 872,
+        "mean": 0.4091,
+        "sd": 0.4335,
+        "median": 0.1535,
+        "min": -0.3113,
+        "max": 0.9981
+      },
+      "random": {
+        "n": 872,
+        "mean": 0.0807,
+        "sd": 0.1587,
+        "median": 0.0026,
+        "min": -0.315,
+        "max": 0.9273
+      },
+      "ig_vs_random": {
+        "n": 872,
+        "median_x": 0.0276,
+        "median_y": 0.0026,
+        "median_diff": 0.0124,
+        "statistic": 57915.0,
+        "p": 3.4e-70
+      },
+      "shap_vs_random": {
+        "n": 872,
+        "median_x": 0.1535,
+        "median_y": 0.0026,
+        "median_diff": 0.1095,
+        "statistic": 24953.0,
+        "p": 7.42e-109
+      },
+      "ig_vs_shap": {
+        "n": 872,
+        "median_x": 0.0276,
+        "median_y": 0.1535,
+        "median_diff": -0.0004,
+        "statistic": 115806.0,
+        "p": 6.14e-14
+      }
+    },
+    "k=5": {
+      "ig": {
+        "n": 872,
+        "mean": 0.4134,
+        "sd": 0.4257,
+        "median": 0.202,
+        "min": -0.4739,
+        "max": 0.9984
+      },
+      "shap": {
+        "n": 872,
+        "mean": 0.5236,
+        "sd": 0.4295,
+        "median": 0.6721,
+        "min": -0.4739,
+        "max": 0.9981
+      },
+      "random": {
+        "n": 872,
+        "mean": 0.1297,
+        "sd": 0.2227,
+        "median": 0.015,
+        "min": -0.4545,
+        "max": 0.9841
+      },
+      "ig_vs_random": {
+        "n": 872,
+        "median_x": 0.202,
+        "median_y": 0.015,
+        "median_diff": 0.0773,
+        "statistic": 42407.0,
+        "p": 7.48e-83
+      },
+      "shap_vs_random": {
+        "n": 872,
+        "median_x": 0.6721,
+        "median_y": 0.015,
+        "median_diff": 0.3542,
+        "statistic": 17410.0,
+        "p": 6.26e-115
+      },
+      "ig_vs_shap": {
+        "n": 872,
+        "median_x": 0.202,
+        "median_y": 0.6721,
+        "median_diff": -0.0017,
+        "statistic": 115303.0,
+        "p": 4.19e-16
+      }
+    }
+  },
+  "robustness": {
+    "n_perturbed": 868,
+    "n_same_prediction": 833,
+    "spearman_orig_vs_typo": {
+      "ig": {
+        "n": 833,
+        "mean": 0.8001,
+        "sd": 0.1968,
+        "median": 0.8667,
+        "min": -0.3,
+        "max": 1.0
+      },
+      "shap": {
+        "n": 833,
+        "mean": 0.8196,
+        "sd": 0.1745,
+        "median": 0.8687,
+        "min": -0.9,
+        "max": 1.0
+      }
+    },
+    "overlap@3_orig_vs_typo": {
+      "ig": {
+        "n": 833,
+        "mean": 0.7471,
+        "sd": 0.2272,
+        "median": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "shap": {
+        "n": 833,
+        "mean": 0.7667,
+        "sd": 0.2226,
+        "median": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "ig_vs_shap_spearman": {
+      "n": 833,
+      "median_x": 0.8667,
+      "median_y": 0.8687,
+      "median_diff": -0.0098,
+      "statistic": 150175.5,
+      "p": 0.00754
+    }
+  },
+  "settings": {
+    "model_dir": "/content/drive/MyDrive/xai/roberta-sst2",
+    "n": 0,
+    "n_steps": 50,
+    "max_evals": 500,
+    "seed": 42,
+    "out": "/content/drive/MyDrive/xai/poc"
+  }
+}
