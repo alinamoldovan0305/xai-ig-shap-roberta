@@ -223,15 +223,14 @@ def examples_html(attributions, path, mean, std, n=8):
         blocks.append(f"<div class='ex'><div class='meta'>#{a['id']} · predicted valence {v:.2f} · "
                       f"predicted arousal {ar:.2f}</div>{rows}</div>")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><title>EmoBank examples</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0b0b0b;background:#fcfcfb}}
-.ex{{border-bottom:1px solid #e6e5e1;padding:12px 0}}.meta{{color:#52514e;font-size:13px;margin-bottom:6px}}
-.row{{line-height:2;margin:2px 0}}.m{{display:inline-block;width:70px;font-weight:600;color:#52514e}}
-span[title]{{padding:2px 3px;border-radius:3px}}</style></head><body>
+<style>.xai{{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0b0b0b;background:#fcfcfb}}
+.xai .ex{{border-bottom:1px solid #e6e5e1;padding:12px 0}}.xai .meta{{color:#52514e;font-size:13px;margin-bottom:6px}}
+.xai .row{{line-height:2;margin:2px 0}}.xai .m{{display:inline-block;width:70px;font-weight:600;color:#52514e}}
+.xai span[title]{{padding:2px 3px;border-radius:3px}}</style></head><body><div class="xai">
 <h2>IG vs. SHAP for valence (V) and arousal (A)</h2>
 <p style="color:#52514e">Orange = word raises the predicted value, blue = word lowers it. Darker = more important (scaled per row).
 Top: highest predicted arousal. Bottom: lowest predicted valence.</p>
-{''.join(blocks)}</body></html>"""
-    Path(path).write_text(page, encoding="utf-8")
+{''.join(blocks)}</div></body></html>"""
 
 
 def main():

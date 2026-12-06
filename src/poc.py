@@ -250,14 +250,14 @@ def examples_html(df, attributions, path, n=8, labels=("negative", "positive")):
             f"<div class='row'><span class='m'>IG</span>{_colored(a['words'], a['ig'])}</div>"
             f"<div class='row'><span class='m'>SHAP</span>{_colored(a['words'], a['shap'])}</div></div>")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><title>IG vs SHAP examples</title>
-<style>body{{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0b0b0b;background:#fcfcfb}}
-.ex{{border-bottom:1px solid #e6e5e1;padding:12px 0}}.meta{{color:#52514e;font-size:13px;margin-bottom:6px}}
-.row{{line-height:2;margin:2px 0}}.m{{display:inline-block;width:52px;font-weight:600;color:#52514e}}
-span[title]{{padding:2px 3px;border-radius:3px}}</style></head><body>
+<style>.xai{{font-family:system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#0b0b0b;background:#fcfcfb}}
+.xai .ex{{border-bottom:1px solid #e6e5e1;padding:12px 0}}.xai .meta{{color:#52514e;font-size:13px;margin-bottom:6px}}
+.xai .row{{line-height:2;margin:2px 0}}.xai .m{{display:inline-block;width:52px;font-weight:600;color:#52514e}}
+.xai span[title]{{padding:2px 3px;border-radius:3px}}</style></head><body><div class="xai">
 <h2>IG vs. SHAP: example explanations</h2>
 <p style="color:#52514e">Orange = word supports the predicted class, blue = word speaks against it.
 Darker = more important (scaled per row). Top: lowest agreement, bottom: highest agreement.</p>
-{''.join(blocks)}</body></html>"""
+{''.join(blocks)}</div></body></html>"""
     Path(path).write_text(page, encoding="utf-8")
 
 
